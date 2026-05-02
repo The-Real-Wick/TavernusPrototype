@@ -1,0 +1,69 @@
+{
+  "id": "starter_robot",
+  "name": "Starter Robot",
+  "version": "1.0.0",
+  "type": "hybrid_2d_bone_puppet",
+  "thumbnail": "thumbnail.png",
+  "layers": {
+    "head": "head.png",
+    "eyes_open": "eyes_open.png",
+    "eyes_closed": "eyes_closed.png",
+    "mouth_closed": "mouth_closed.png",
+    "mouth_open": "mouth_open.png"
+  },
+  "bones": [
+    {
+      "id": "torso",
+      "name": "Torso",
+      "parent": null,
+      "texture": "torso.png",
+      "pivot": [0.0, 0.0],
+      "position": [0.0, 0.0],
+      "length": 1.5,
+      "width": 0.85,
+      "rotation": 0.0,
+      "rotationLimits": [-10.0, 10.0],
+      "renderOrder": 0,
+      "visible": true,
+      "debugVisible": true
+    },
+    {
+      "id": "neck",
+      "name": "Neck",
+      "parent": "torso",
+      "texture": "neck.png",
+      "pivot": [0.0, 0.75],
+      "position": [0.0, 0.75],
+      "length": 0.38,
+      "width": 0.24,
+      "rotation": 0.0,
+      "rotationLimits": [-25.0, 25.0],
+      "renderOrder": 1,
+      "visible": true,
+      "debugVisible": true
+    },
+    {
+      "id": "left_upper_arm",
+      "name": "Left Upper Arm",
+      "parent": "torso",
+      "texture": "left_upper_arm.png",
+      "pivot": [-0.46, 0.58],
+      "position": [-0.46, 0.58],
+      "length": 0.82,
+      "width": 0.24,
+      "rotation": -15.0,
+      "rotationLimits": [-90.0, 60.0],
+      "renderOrder": 2,
+      "visible": true,
+      "debugVisible": true
+    }
+  ],
+  "tracking": {
+    "headRotationMultiplier": 1.0,
+    "headPositionMultiplier": 1.0,
+    "neckRotationMultiplier": 0.5,
+    "mouthOpenThreshold": 0.45,
+    "blinkThreshold": 0.25,
+    "limbSmoothing": 0.65
+  }
+}

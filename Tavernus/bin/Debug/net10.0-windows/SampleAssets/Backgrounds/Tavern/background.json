@@ -1,0 +1,8 @@
+{
+  "id": "tavern",
+  "name": "Tavern",
+  "version": "1.0.0",
+  "thumbnail": "thumbnail.png",
+  "image": "background.png",
+  "tags": ["starter", "room"]
+}

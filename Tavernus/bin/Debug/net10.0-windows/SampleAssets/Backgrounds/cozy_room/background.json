@@ -1,0 +1,8 @@
+{
+  "id": "cozy_room",
+  "name": "Cozy Room",
+  "version": "1.0.0",
+  "thumbnail": "thumbnail.png",
+  "image": "background.png",
+  "tags": ["starter", "room"]
+}

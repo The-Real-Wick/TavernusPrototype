@@ -1,0 +1,69 @@
+{
+  "id": "starter_mascot",
+  "name": "Starter Mascot",
+  "version": "1.0.0",
+  "type": "hybrid_2d_bone_puppet",
+  "thumbnail": "thumbnail.png",
+  "layers": {
+    "head": "head.png",
+    "eyes_open": "eyes_open.png",
+    "eyes_closed": "eyes_closed.png",
+    "mouth_closed": "mouth_closed.png",
+    "mouth_open": "mouth_open.png"
+  },
+  "bones": [
+    {
+      "id": "torso",
+      "name": "Torso",
+      "parent": null,
+      "texture": "torso.png",
+      "pivot": [0.0, 0.0],
+      "position": [0.0, 0.0],
+      "length": 1.35,
+      "width": 0.95,
+      "rotation": 0.0,
+      "rotationLimits": [-10.0, 10.0],
+      "renderOrder": 0,
+      "visible": true,
+      "debugVisible": true
+    },
+    {
+      "id": "tail",
+      "name": "Tail Appendage",
+      "parent": "torso",
+      "texture": "left_upper_arm.png",
+      "pivot": [0.45, -0.2],
+      "position": [0.45, -0.2],
+      "length": 0.95,
+      "width": 0.22,
+      "rotation": 35.0,
+      "rotationLimits": [-50.0, 85.0],
+      "renderOrder": 1,
+      "visible": true,
+      "debugVisible": true
+    },
+    {
+      "id": "left_upper_arm",
+      "name": "Left Fin",
+      "parent": "torso",
+      "texture": "left_upper_arm.png",
+      "pivot": [-0.48, 0.42],
+      "position": [-0.48, 0.42],
+      "length": 0.62,
+      "width": 0.28,
+      "rotation": -25.0,
+      "rotationLimits": [-90.0, 60.0],
+      "renderOrder": 2,
+      "visible": true,
+      "debugVisible": true
+    }
+  ],
+  "tracking": {
+    "headRotationMultiplier": 0.9,
+    "headPositionMultiplier": 0.9,
+    "neckRotationMultiplier": 0.35,
+    "mouthOpenThreshold": 0.45,
+    "blinkThreshold": 0.25,
+    "limbSmoothing": 0.65
+  }
+}

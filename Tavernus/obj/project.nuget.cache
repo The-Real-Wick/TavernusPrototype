@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "sNGGsvEksJE=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\chade\\Documents\\New project 2\\Tavernus\\Tavernus.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\chade\\.nuget\\packages\\directshowlib.standard\\2.1.0\\directshowlib.standard.2.1.0.nupkg.sha512",
+    "C:\\Users\\chade\\.nuget\\packages\\opencvsharp4\\4.10.0.20241108\\opencvsharp4.4.10.0.20241108.nupkg.sha512",
+    "C:\\Users\\chade\\.nuget\\packages\\opencvsharp4.runtime.win\\4.10.0.20241108\\opencvsharp4.runtime.win.4.10.0.20241108.nupkg.sha512",
+    "C:\\Users\\chade\\.nuget\\packages\\opencvsharp4.windows\\4.10.0.20241108\\opencvsharp4.windows.4.10.0.20241108.nupkg.sha512",
+    "C:\\Users\\chade\\.nuget\\packages\\opencvsharp4.wpfextensions\\4.10.0.20241108\\opencvsharp4.wpfextensions.4.10.0.20241108.nupkg.sha512"
+  ],
+  "logs": []
+}

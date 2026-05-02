@@ -1,0 +1,8 @@
+{
+  "id": "neon_gradient",
+  "name": "Neon Gradient",
+  "version": "1.0.0",
+  "thumbnail": "thumbnail.png",
+  "image": "background.png",
+  "tags": ["starter", "neon"]
+}

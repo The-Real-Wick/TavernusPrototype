@@ -1,0 +1,163 @@
+<Window x:Class="Tavernus.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Tavernus" Height="860" Width="1280" MinHeight="760" MinWidth="1100">
+    <DockPanel Margin="12">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Left" Text="Tavernus" FontSize="28" FontWeight="SemiBold" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="TrackingStatusText" Text="Tracking: idle" Margin="0,0,18,0" />
+                    <TextBlock x:Name="FpsText" Text="0 FPS" />
+                </StackPanel>
+            </DockPanel>
+            <TextBlock Text="Local avatar preview and virtual camera control" />
+        </StackPanel>
+
+        <TextBlock DockPanel.Dock="Bottom" Margin="0,10,0,0"
+                   Text="MVP note: native virtual camera output is isolated behind IVirtualCameraOutput. Null output runs everywhere; WindowsVirtualCameraOutput documents and checks the native component boundary." />
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2.2*" />
+                <ColumnDefinition Width="390" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Margin="0,0,12,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="180" />
+                </Grid.RowDefinitions>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <GroupBox Header="Webcam Tracking Debug">
+                        <Grid>
+                            <Image x:Name="WebcamPreviewImage" Stretch="Uniform" />
+                            <Canvas x:Name="WebcamDebugCanvas" IsHitTestVisible="False" />
+                            <TextBlock x:Name="WebcamPlaceholderText" Text="Camera is starting..."
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Grid.Column="1" Header="Avatar Output Preview" Margin="10,0,0,0">
+                        <Grid>
+                            <Image x:Name="MainPreviewImage" Stretch="Uniform" />
+                            <Canvas x:Name="PreviewOverlayCanvas" IsHitTestVisible="False" />
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+
+                <Grid Grid.Row="1" Margin="0,10,0,0">
+                    <GroupBox Header="Status and Warnings">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="8">
+                                <TextBlock x:Name="StatusText" TextWrapping="Wrap" />
+                                <TextBlock Text="Privacy: Tavernus processes your camera locally on this device. The MVP does not upload camera video, face tracking data, or audio."
+                                           TextWrapping="Wrap" Margin="0,12,0,0" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </GroupBox>
+                </Grid>
+            </Grid>
+
+            <TabControl Grid.Column="1">
+                <TabItem Header="Main">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="12">
+                            <TextBlock Text="Camera" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <ComboBox x:Name="CameraComboBox" DisplayMemberPath="Name" Margin="0,0,0,8" SelectionChanged="CameraComboBox_OnSelectionChanged" />
+                            <TextBlock x:Name="CameraStatusText" TextWrapping="Wrap" Margin="0,0,0,8" />
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                <Button Content="Start Camera" Click="StartCamera_OnClick" Margin="0,0,8,0" Padding="12,8" />
+                                <Button Content="Stop Camera" Click="StopCamera_OnClick" Padding="12,8" />
+                            </StackPanel>
+
+                            <TextBlock Text="Avatar" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <ComboBox x:Name="AvatarComboBox" DisplayMemberPath="Name" Margin="0,0,0,16" SelectionChanged="AvatarComboBox_OnSelectionChanged" />
+
+                            <TextBlock Text="Background" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <ComboBox x:Name="BackgroundComboBox" DisplayMemberPath="Name" Margin="0,0,0,16" SelectionChanged="BackgroundComboBox_OnSelectionChanged" />
+
+                            <TextBlock Text="Virtual Camera" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <Button x:Name="StartVirtualCameraButton" Content="Start Virtual Camera" Click="StartVirtualCamera_OnClick" Padding="12,10" Margin="0,0,0,8" />
+                            <Button x:Name="StopVirtualCameraButton" Content="Stop Virtual Camera" Click="StopVirtualCamera_OnClick" Padding="12,10" Margin="0,0,0,10" />
+                            <TextBlock x:Name="VirtualCameraStatusText" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="Settings">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="12">
+                            <TextBlock Text="Output" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <ComboBox x:Name="ResolutionComboBox" SelectionChanged="Settings_OnChanged" Margin="0,0,0,8">
+                                <ComboBoxItem Content="1280x720" IsSelected="True" />
+                                <ComboBoxItem Content="1920x1080" />
+                                <ComboBoxItem Content="854x480" />
+                            </ComboBox>
+                            <ComboBox x:Name="FpsComboBox" SelectionChanged="Settings_OnChanged" Margin="0,0,0,10">
+                                <ComboBoxItem Content="30 FPS" IsSelected="True" />
+                                <ComboBoxItem Content="60 FPS" />
+                            </ComboBox>
+                            <CheckBox x:Name="MirrorOutputCheckBox" Content="Mirror output" Checked="Settings_OnChanged" Unchecked="Settings_OnChanged" Margin="0,0,0,6" />
+                            <CheckBox x:Name="MirrorPreviewCheckBox" Content="Mirror preview" Checked="Settings_OnChanged" Unchecked="Settings_OnChanged" Margin="0,0,0,12" />
+
+                            <TextBlock Text="Tracking smoothing" />
+                            <Slider x:Name="TrackingSmoothingSlider" Minimum="0" Maximum="1" Value="0.65" ValueChanged="Settings_OnChanged" />
+                            <TextBlock Text="Avatar scale" Margin="0,8,0,0" />
+                            <Slider x:Name="AvatarScaleSlider" Minimum="0.5" Maximum="1.8" Value="1.0" ValueChanged="Settings_OnChanged" />
+                            <TextBlock Text="Avatar vertical position" Margin="0,8,0,0" />
+                            <Slider x:Name="AvatarVerticalSlider" Minimum="-250" Maximum="250" Value="0" ValueChanged="Settings_OnChanged" />
+                            <TextBlock Text="Avatar horizontal position" Margin="0,8,0,0" />
+                            <Slider x:Name="AvatarHorizontalSlider" Minimum="-350" Maximum="350" Value="0" ValueChanged="Settings_OnChanged" />
+                            <Button Content="Reset Calibration" Click="ResetCalibration_OnClick" Padding="12,8" Margin="0,12,0,8" />
+                            <CheckBox x:Name="LowPerformanceCheckBox" Content="Low performance mode" Checked="Settings_OnChanged" Unchecked="Settings_OnChanged" Margin="0,0,0,14" />
+
+                            <TextBlock Text="Developer / Debug" FontWeight="SemiBold" Margin="0,6,0,6" />
+                            <CheckBox x:Name="SkeletonOverlayCheckBox" Content="Show skeleton debug overlay" IsChecked="True" Checked="Settings_OnChanged" Unchecked="Settings_OnChanged" Margin="0,0,0,6" />
+                            <CheckBox x:Name="LimbOutlineCheckBox" Content="Show limb polygon outlines" IsChecked="True" Checked="Settings_OnChanged" Unchecked="Settings_OnChanged" Margin="0,0,0,6" />
+                            <CheckBox x:Name="BonePivotsCheckBox" Content="Show bone pivots" IsChecked="True" Checked="Settings_OnChanged" Unchecked="Settings_OnChanged" Margin="0,0,0,6" />
+                            <CheckBox x:Name="DebugLabelsCheckBox" Content="Show joint and limb labels" IsChecked="True" Checked="Settings_OnChanged" Unchecked="Settings_OnChanged" Margin="0,0,0,6" />
+                            <CheckBox x:Name="CameraTrackingDebugCheckBox" Content="Show camera tracking debug overlay" IsChecked="True" Checked="Settings_OnChanged" Unchecked="Settings_OnChanged" Margin="0,0,0,6" />
+                            <CheckBox x:Name="DirectCameraRigCheckBox" Content="Apply camera coordinates directly to avatar" Checked="Settings_OnChanged" Unchecked="Settings_OnChanged" Margin="0,0,0,6" />
+                            <CheckBox x:Name="UseBoneTexturesCheckBox" Content="Use PNG textures on bones" Checked="Settings_OnChanged" Unchecked="Settings_OnChanged" Margin="0,0,0,6" />
+                            <CheckBox x:Name="MockLimbAnimationCheckBox" Content="Enable mock limb animation" IsChecked="True" Checked="Settings_OnChanged" Unchecked="Settings_OnChanged" Margin="0,0,0,8" />
+                            <TextBlock Text="Debug left arm rotation" />
+                            <Slider x:Name="LimbRotationSlider" Minimum="-90" Maximum="60" Value="-15" ValueChanged="Settings_OnChanged" />
+                            <Button Content="Reset Limb Pose" Click="ResetLimbPose_OnClick" Padding="12,8" Margin="0,12,0,0" />
+                            <Button Content="Open Pose Tuning Dialog" Click="OpenPoseTuning_OnClick" Padding="12,8" Margin="0,12,0,0" />
+                            <TextBlock Text="Upper-body Calibration" FontWeight="SemiBold" Margin="0,16,0,6" />
+                            <TextBlock Text="Shoulder width scale" />
+                            <Slider x:Name="ShoulderWidthScaleSlider" Minimum="0.75" Maximum="1.25" Value="1.0" ValueChanged="Settings_OnChanged" />
+                            <TextBlock Text="Arm length scale" Margin="0,8,0,0" />
+                            <Slider x:Name="ArmLengthScaleSlider" Minimum="0.75" Maximum="1.25" Value="1.0" ValueChanged="Settings_OnChanged" />
+                            <TextBlock Text="Neck length scale" Margin="0,8,0,0" />
+                            <Slider x:Name="NeckLengthScaleSlider" Minimum="0.75" Maximum="1.25" Value="1.0" ValueChanged="Settings_OnChanged" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="Troubleshooting">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="12">
+                            <TextBlock Text="Discord does not show the virtual camera: install the Windows virtual camera component, restart Discord, and check that Tavernus is running." TextWrapping="Wrap" Margin="0,0,0,10" />
+                            <TextBlock Text="Camera is black: stop other apps using the webcam, switch camera, or restart camera capture." TextWrapping="Wrap" Margin="0,0,0,10" />
+                            <TextBlock Text="Webcam is already in use: close OBS, Teams, Zoom, browser tabs, or vendor camera tools, then start capture again." TextWrapping="Wrap" Margin="0,0,0,10" />
+                            <TextBlock Text="Virtual camera failed to start: use the Null output for development or install the native component from Docs/SETUP.md." TextWrapping="Wrap" Margin="0,0,0,10" />
+                            <TextBlock Text="App is running slowly: enable low performance mode, use 854x480, or cap to 30 FPS." TextWrapping="Wrap" Margin="0,0,0,10" />
+                            <TextBlock Text="Tracking is unstable: improve lighting, keep one face centered, and raise smoothing." TextWrapping="Wrap" Margin="0,0,0,10" />
+                            <TextBlock Text="Skeleton or limb debug overlay is not showing: enable debug overlay, limb outlines, and bone pivots in Settings." TextWrapping="Wrap" Margin="0,0,0,10" />
+                            <TextBlock Text="Textured limb is missing: enable PNG bone textures and confirm referenced PNG files exist." TextWrapping="Wrap" Margin="0,0,0,10" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DockPanel>
+</Window>
